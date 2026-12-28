@@ -96,6 +96,24 @@ it('does not restore the path of another page', function (mixed $path) {
     'nothing' => [null],
 ]);
 
+it('does not change a locked property', function () {
+    $this->get('/team/secret')->assertForbidden();
+
+    $page = $this->snapshot($this->get('/team/red'));
+    $update = $this->sendUpdate($page, calls: [['__pathUrl', ['/team/secret']]]);
+
+    expect($update->json('components.0.effects.returns'))->toBe([false])
+        ->and($update->json('components.0.effects.html') ?? '')->not->toContain('team=secret')
+        ->and($this->pathUrl($this->snapshotOf($update))['path'])->toBe('/team/red');
+});
+
+it('restores the other filters next to a locked property', function () {
+    $update = $this->sendUpdate($this->snapshot($this->get('/team/red')), calls: [['__pathUrl', ['/team/red/photos']]]);
+
+    expect($update->json('components.0.effects.returns'))->toBe([true])
+        ->and($update->json('components.0.effects.html'))->toContain('team=red tab=photos');
+});
+
 it('compares the other parameters exactly', function () {
     $update = $this->sendUpdate($this->snapshot($this->get('/1/shelf/2')), calls: [['__pathUrl', ['/01/shelf/1']]]);
 
