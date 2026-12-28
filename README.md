@@ -139,6 +139,10 @@ npm test         # tests in a browser
 
 To open the demo of the browser tests yourself, run `php -S 127.0.0.1:8000 tests/browser/server.php` and open `/catalog`. To use a Chromium that you already have, set `CHROMIUM_PATH`.
 
+## Help
+
+Questions and bugs: [open an issue](https://github.com/bydarkpixel/livewire-path-url/issues). If you want somebody to set this up for you, write to [DarkPixel](https://dark-pixel.com).
+
 ## License
 
 MIT
