@@ -82,7 +82,7 @@ So `all` cannot be a real value. If you have a category with this name, choose a
 | `history` | `false` | `true` adds a step for the back button for each change. `false` replaces the address, like `#[Url]` |
 | `placeholder` | `'all'` | The segment for a filter that is not set |
 
-The property can be a `string`, an `int` or a backed enum. It needs a default value or a nullable type.
+The property can be a `string`, an `int` or a backed enum. It needs a default value or a nullable type. Use a default that means "not set", such as `''` or `null`. If the default is a real value, such as `'shoes'`, an empty filter has no address of its own: after a reload you get `shoes` again.
 
 ### Links
 
