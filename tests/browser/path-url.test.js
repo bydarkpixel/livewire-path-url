@@ -308,6 +308,23 @@ test('back loads the page again when the request fails', async () => {
     await expectPage('/catalog', catalog());
 });
 
+test('back to another value of a locked property loads the page again', async () => {
+    await open('/team/red');
+    await page.click('#blue');
+    await expectPage('/team/blue', 'team=blue tab=');
+    await page.click('#photos');
+    await expectPage('/team/blue/photos', 'team=blue tab=photos');
+    await mark();
+
+    await page.goBack();
+    await expectPage('/team/blue', 'team=blue tab=');
+    assert.equal(await isSameDocument(), true);
+
+    await page.goBack();
+    await expectPage('/team/red', 'team=red tab=');
+    assert.equal(await isSameDocument(), false);
+});
+
 test('letters of every language and signs with a meaning in addresses are safe', async () => {
     const category = 'Černé boty & 50% #1?';
 

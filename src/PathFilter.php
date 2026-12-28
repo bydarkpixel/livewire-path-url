@@ -3,8 +3,10 @@
 namespace DarkPixel\LivewirePathUrl;
 
 use BackedEnum;
+use Livewire\Attributes\Locked;
 use Livewire\Component;
 use LogicException;
+use ReflectionAttribute;
 use ReflectionNamedType;
 use ReflectionObject;
 use ReflectionProperty;
@@ -22,6 +24,9 @@ final class PathFilter
 
     public readonly bool $history;
 
+    /** Livewire lets only the server change this property. */
+    public readonly bool $locked;
+
     /** 'string', 'int' or the class of a backed enum. */
     private readonly string $type;
 
@@ -31,6 +36,7 @@ final class PathFilter
         $this->parameter = $attribute->as ?? $this->name;
         $this->placeholder = $attribute->placeholder;
         $this->history = $attribute->history;
+        $this->locked = $property->getAttributes(Locked::class, ReflectionAttribute::IS_INSTANCEOF) !== [];
         $this->type = $this->resolveType();
     }
 
@@ -60,6 +66,11 @@ final class PathFilter
     public function fill(Component $component, string|int|BackedEnum|null $value): void
     {
         $this->property->setValue($component, $value ?? $this->default());
+    }
+
+    public function wouldChange(Component $component, string|int|BackedEnum|null $value): bool
+    {
+        return $this->value($component) !== ($value ?? $this->default());
     }
 
     /** Null means that the filter is not set. */

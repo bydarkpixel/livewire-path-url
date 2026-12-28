@@ -2,6 +2,7 @@
 
 namespace DarkPixel\LivewirePathUrl;
 
+use BackedEnum;
 use Illuminate\Http\Request;
 use Illuminate\Routing\Exceptions\UrlGenerationException;
 use Illuminate\Routing\Route;
@@ -105,17 +106,13 @@ final class Address
     /** @param array<string, mixed> $parameters Route parameters as they were in the address. */
     public function fill(array $parameters): void
     {
-        $values = array_map(
-            fn (PathFilter $filter) => isset($parameters[$filter->parameter]) ? $filter->parse((string) $parameters[$filter->parameter]) : null,
-            $this->filters,
-        );
-
-        foreach ($this->filters as $parameter => $filter) {
-            $filter->fill($this->component, $values[$parameter]);
-        }
+        $this->setValues($this->parse($parameters));
     }
 
-    /** Sets the filters like a visit of the path would do. */
+    /**
+     * Sets the filters like a visit of the path would do. The path comes from the browser, so it cannot change a
+     * locked property. The page loads again then, and mount() can check who may see it.
+     */
     public function restore(string $path): bool
     {
         $found = $this->match($this->withoutRoot($path));
@@ -125,12 +122,40 @@ final class Address
         }
 
         try {
-            $this->fill($found);
+            $values = $this->parse($found);
         } catch (NotFoundHttpException) {
             return false;
         }
 
+        foreach ($this->filters as $parameter => $filter) {
+            if ($filter->locked && $filter->wouldChange($this->component, $values[$parameter])) {
+                return false;
+            }
+        }
+
+        $this->setValues($values);
+
         return true;
+    }
+
+    /**
+     * @param  array<string, mixed>  $parameters
+     * @return array<string, string|int|BackedEnum|null>
+     */
+    private function parse(array $parameters): array
+    {
+        return array_map(
+            fn (PathFilter $filter) => isset($parameters[$filter->parameter]) ? $filter->parse((string) $parameters[$filter->parameter]) : null,
+            $this->filters,
+        );
+    }
+
+    /** @param array<string, string|int|BackedEnum|null> $values */
+    private function setValues(array $values): void
+    {
+        foreach ($this->filters as $parameter => $filter) {
+            $filter->fill($this->component, $values[$parameter]);
+        }
     }
 
     /**
