@@ -1,0 +1,21 @@
+{
+  "name": "livewire-path-url",
+  "private": true,
+  "description": "Tools for the browser tests of the Composer package bydarkpixel/livewire-path-url.",
+  "license": "MIT",
+  "author": "DarkPixel (https://dark-pixel.com)",
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/browser/*.test.js\"",
+    "lint": "eslint . && prettier --check .",
+    "format": "eslint --fix . && prettier --write ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
+    "globals": "^17.15.1",
+    "playwright-core": "^1.66.1",
+    "prettier": "^3.10.3"
+  }
+}

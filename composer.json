@@ -1,0 +1,68 @@
+{
+    "name": "bydarkpixel/livewire-path-url",
+    "description": "Keep the state of a Livewire component in the path of the address: /catalog/shoes/red instead of ?category=shoes&color=red.",
+    "keywords": [
+        "laravel",
+        "livewire",
+        "url",
+        "path",
+        "route-parameters",
+        "history",
+        "filters",
+        "canonical",
+        "seo"
+    ],
+    "license": "MIT",
+    "homepage": "https://github.com/bydarkpixel/livewire-path-url",
+    "authors": [
+        {
+            "name": "DarkPixel",
+            "homepage": "https://dark-pixel.com"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "laravel/framework": "^12.0|^13.0",
+        "livewire/livewire": "^4.4.9"
+    },
+    "require-dev": {
+        "larastan/larastan": "^3.0",
+        "laravel/pint": "^1.20",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "DarkPixel\\LivewirePathUrl\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "DarkPixel\\LivewirePathUrl\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "format": "pint",
+        "check": [
+            "pint --test",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "config": {
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        },
+        "sort-packages": true
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "DarkPixel\\LivewirePathUrl\\LivewirePathUrlServiceProvider"
+            ]
+        }
+    },
+    "minimum-stability": "stable"
+}
