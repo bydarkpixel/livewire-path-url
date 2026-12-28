@@ -113,7 +113,7 @@ final class PathFilter
         return is_int($this->type::cases()[0]->value ?? null);
     }
 
-    private function default(): mixed
+    public function default(): mixed
     {
         return $this->property->getDefaultValue();
     }

@@ -1,6 +1,7 @@
 <?php
 
 use DarkPixel\LivewirePathUrl\Tests\Fixtures\Catalog;
+use DarkPixel\LivewirePathUrl\Tests\Fixtures\RequiredCatalog;
 use DarkPixel\LivewirePathUrl\Tests\Fixtures\Shelf;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Route;
@@ -39,6 +40,21 @@ it('answers with 404 when the path does not fit', function (string $path) {
     'the placeholder of another filter' => '/de/shelf/all',
     'too many segments' => '/catalog/shoes/red/blue',
 ]);
+
+it('gives mount() the default value for a placeholder', function (string $path, string $state) {
+    Route::livewire('/required/{category}/{color}/{row}', RequiredCatalog::class)->middleware('web')->name('required');
+
+    $this->withoutExceptionHandling()->get($path)->assertOk()->assertSee($state);
+})->with([
+    'only placeholders' => ['/required/all/all/all', 'mounted=|red|1 category= color=red row=1'],
+    'only values' => ['/required/shoes/blue/7', 'mounted=shoes|blue|7 category=shoes color=blue row=7'],
+]);
+
+it('does not tell visitors the names of classes', function () {
+    config(['app.debug' => false]);
+
+    $this->getJson('/catalog/shoes/green')->assertNotFound()->assertExactJson(['message' => 'Not Found']);
+});
 
 it('answers with 404 when a number is too big or no number', function (string $row) {
     Route::livewire('/rows/{groesse}/{row}', Shelf::class)->middleware('web')->name('rows');
