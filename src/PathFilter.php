@@ -9,6 +9,7 @@ use ReflectionNamedType;
 use ReflectionObject;
 use ReflectionProperty;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use UnexpectedValueException;
 
 /** One property with the PathUrl attribute and the route parameter that holds it. */
 final class PathFilter
@@ -140,7 +141,11 @@ final class PathFilter
 
     private function doesNotFit(string|int $value): NotFoundHttpException
     {
-        return new NotFoundHttpException("[{$value}] is not a value of {$this->describe()}.");
+        // Visitors can see the message of a 404, for example in a JSON answer. The details are only for the log and the debug page.
+        return new NotFoundHttpException(
+            'Not Found',
+            new UnexpectedValueException("[{$value}] is not a value of {$this->describe()}."),
+        );
     }
 
     private function describe(): string
