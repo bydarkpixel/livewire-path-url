@@ -11,7 +11,7 @@ It works like `#[Url]` of Livewire, only for the path. A filter changes the addr
 
 ## Install
 
-You need PHP 8.3 or newer, Laravel 12 or 13 and Livewire 4.4.9 or newer.
+You need PHP 8.3 or newer, Laravel 12 or 13 and Livewire 4.4.14 or newer.
 
 The package is not on Packagist yet, so tell Composer where it is:
 
