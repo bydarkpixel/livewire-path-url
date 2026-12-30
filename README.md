@@ -13,11 +13,8 @@ It works like `#[Url]` of Livewire, only for the path. A filter changes the addr
 
 You need PHP 8.3 or newer, Laravel 12 or 13 and Livewire 4.4.14 or newer.
 
-The package is not on Packagist yet, so tell Composer where it is:
-
 ```sh
-composer config repositories.livewire-path-url vcs https://github.com/bydarkpixel/livewire-path-url
-composer require bydarkpixel/livewire-path-url:^0.1
+composer require bydarkpixel/livewire-path-url
 ```
 
 Composer writes the exact commit into `composer.lock`. Commit that file, and read the [release notes](https://github.com/bydarkpixel/livewire-path-url/releases) before you update.
